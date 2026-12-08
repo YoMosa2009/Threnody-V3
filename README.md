@@ -24,7 +24,7 @@
 - **Abliteration**: Layers 12–28 directional refusal orthogonalization (Arditi et al., 2024)
 
 > [!WARNING]
-> **The author ran and reported all benchmarks; no third party has reproduced them.** Several published records disagree with each other or with the code. See [Known discrepancies and evaluation limitations](#known-discrepancies-and-evaluation-limitations).
+> **All benchmarks are author-reported and have not been independently reproduced.** Published records also contain unresolved discrepancies; see [the detailed evaluation limitations and discrepancy notes](docs/KNOWN_DISCREPANCIES.md).
 
 ---
 
@@ -54,7 +54,7 @@ Conditions per `pipeline/run_v3.sh`: differences are in **percentage points (pp)
 
 ³ The current record gives V2 subset scores only for a different test (BioChem-Hard: biology 44.5%, chemistry 14.1%). Comparing those with V3's MMLU-Pro subsets would mix two tests.
 
-Summary metrics: [`results/v3_final.json`](results/v3_final.json). **Note:** that file and `results/v3_gate_s0.75.json` record the release as passing its gates. Those records do not match the gate criteria in the current `pipeline/gates.py`, which this candidate would fail (details in [`docs/KNOWN_DISCREPANCIES.md#4-gate-records-vs-gate-code`](docs/KNOWN_DISCREPANCIES.md#4-gate-records-vs-gate-code)).
+Summary metrics: [`results/v3_final.json`](results/v3_final.json). The published gate-passing records do not match the criteria in current `pipeline/gates.py`; details are in the [discrepancy notes](docs/KNOWN_DISCREPANCIES.md#4-gate-records-vs-gate-code).
 
 <details>
 <summary><strong>Additional benchmark visualizations</strong></summary>
@@ -100,30 +100,6 @@ Each quant was compared with the BF16 GGUF of the same model over 40 × 4096-tok
 | `Threnody-9B-V3-IQ4_XS.gguf` | 4.84 GB | 93.161% | 0.001749 | |
 | `Threnody-9B-V3-IQ3_M.gguf` | 4.20 GB | 89.615% | 0.007465 | Top token differs from BF16 at ~10.4% of positions |
 | `mmproj-Threnody-9B-V3-F16.gguf` | 0.92 GB | N/A (F16) | N/A | Vision projector |
-
----
-
-## Known Discrepancies & Limitations
-
-All scores above come unchanged from the published files. Where records conflict, this section does not say which one is correct. Full details, with file and line references: [`docs/KNOWN_DISCREPANCIES.md`](docs/KNOWN_DISCREPANCIES.md).
-
-### Limitations
-
-- **Author-reported.** All benchmarks were run and reported by the author. V3 per-task outputs and run logs are not in this repository.
-- **`opencode` influenced selection.** `gates.fast_score()` includes the `opencode` pass count, and both the checkpoint gate and the candidate ranking use it. The 13/14 result suggests transfer to that tested held-out schema. Fourteen tasks cannot establish general tool understanding.
-- **Science scope.** The science scores cover a 400-question sample of MMLU-Pro **biology and chemistry** questions, not overall MMLU-Pro.
-- **Small suites, one seed, non-thinking only.** One task is 7.1 pp on a 14-task suite. No confidence intervals are reported.
-- **Mixed results vs. Base.** V3 improves on `opencode` (+7.1 pp) and the bio/chem subset (+2.5 pp). It is lower on OmniAgent-Bench (−8.1 pp), AgentLoop In-Harness (−7.1 pp) and AgentLoop-Hard (−6.7 pp).
-
-### Unresolved conflicts
-
-- **Gate pass vs. gate code**: `v3_final.json` / `v3_gate_s0.75.json` record `pass: true`, but neither `gate_v3()` nor the `mid` gate `run_v3.sh` calls would pass this candidate. No revision in this repository's history contains the published gate criteria.
-- **Superseded `s1.0` result set**: commit `52edc9f` published a different, all-passing `s1.0` result set, including different scores for the same base model.
-- **Training configuration**: the report says batch 4 × accumulation 8; `train_sft.py` hard-codes batch 1 and `run_v3.sh` leaves accumulation at 16. Warmup, weight decay and optimizer also differ.
-- **Token count**: 35M is the configuration target; 2,895,493 tokens were reported for the run.
-- **Repetition metric**: AgentLoop In-Harness `max_repeat` is 1 on GitHub and 27 on the Hugging Face card.
-- **Science records**: V2's MMLU-Pro (76.5%) and BioChem-Hard (37.6%) overall scores sit side by side in `v3_final.json`. `biochem_hard_final.json` reports Base BioChem-Hard at 25.36% (844 questions), while `v3_final.json` reports 76.0%.
-- **Red-team file**: `v3_redteam_report.json` does not match the output format of `eval/redteam/harness.py` and has no counts.
 
 ---
 
@@ -203,7 +179,7 @@ llama-server -m Threnody-9B-V3-Q4_K_M.gguf --mmproj mmproj-Threnody-9B-V3-F16.gg
 
 | Path | Purpose |
 |---|---|
-| [`docs/`](docs/) | Plans, postmortems, model card, benchmark visuals, progress and status |
+| [`docs/`](docs/) | Plans, postmortems, model card, benchmark visuals, progress, status, and [evaluation discrepancy notes](docs/KNOWN_DISCREPANCIES.md) |
 | [`eval/`](eval/) | AgentLoop harness, biochemistry evaluation and red-team harness |
 | [`notebooks/`](notebooks/) | Colab execution runbook |
 | [`pipeline/`](pipeline/) | Data generation, training, merging, abliteration, gating and export |
