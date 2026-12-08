@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc">
+  <title id="title">Threnody 3.0</title>
+  <desc id="desc">Experimental agentic coding fine-tune based on Qwen3.5-9B</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090d16"/>
+      <stop offset="0.58" stop-color="#111827"/>
+      <stop offset="1" stop-color="#17120f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="25%" r="48%">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="260" rx="18" fill="url(#glow)"/>
+  <g opacity="0.11" stroke="#94a3b8" stroke-width="1">
+    <path d="M0 52H1200M0 104H1200M0 156H1200M0 208H1200"/>
+    <path d="M100 0V260M300 0V260M500 0V260M700 0V260M900 0V260M1100 0V260"/>
+  </g>
+  <g transform="translate(72 62)" filter="url(#shadow)">
+    <rect width="96" height="96" rx="22" fill="#111827" stroke="#fb923c" stroke-width="2"/>
+    <path d="M48 18l22 22-22 22-22-22 22-22z" fill="none" stroke="#fb923c" stroke-width="5"/>
+    <path d="M26 62l22 22 22-22M48 40v44" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="196" y="92" fill="#fb923c" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="17" font-weight="700" letter-spacing="4">AXIOM INFERENCE · THRENODY V3</text>
+  <text x="196" y="150" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="62" font-weight="800" letter-spacing="-2">THRENODY 3.0</text>
+  <text x="198" y="190" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="21">Agentic coding fine-tune · Qwen3.5-9B · LoRA · 9B parameters</text>
+  <g transform="translate(905 54)">
+    <rect width="224" height="42" rx="21" fill="#292524" stroke="#44403c"/>
+    <circle cx="24" cy="21" r="7" fill="#fb923c"/>
+    <text x="41" y="27" fill="#fed7aa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="700">MERGE STRENGTH · s0.75</text>
+  </g>
+  <g transform="translate(905 108)">
+    <rect width="224" height="42" rx="21" fill="#111827" stroke="#334155"/>
+    <text x="112" y="27" text-anchor="middle" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="15" font-weight="700">Q8_0 · GGUF · VISION</text>
+  </g>
+  <text x="905" y="188" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="14">EXPERIMENTAL · AUTHOR-REPORTED</text>
+</svg>
